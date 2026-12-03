@@ -12,6 +12,16 @@ from sklearn.cluster import KMeans
 
 MODEL = "intfloat/multilingual-e5-small"
 K = {"13": 10, "8": 10, "11": 8}  # αριθμός ομάδων ανά διαβούλευση
+MERGE_CLUSTERS = {
+    "8": {
+        2: 2,
+        6: 2,
+        3: 3,
+        5: 3,
+        7: 3,
+        8: 3,
+    },
+}
 MIN_CHARS = 20  # πιο σύντομα σχόλια δεν ομαδοποιούνται
 
 
@@ -50,6 +60,11 @@ def main():
                         random_state=42).fit_predict(emb)
         label_map = dict(zip(unique["norm"], labels))
         df.loc[mask, "cluster"] = df.loc[mask, "norm"].map(label_map).astype(int)
+
+        # Χειροκίνητη ενοποίηση ομάδων για συγκεκριμένες διαβουλεύσεις.
+        if cid in MERGE_CLUSTERS:
+            merge_map = MERGE_CLUSTERS[cid]
+            df.loc[mask, "cluster"] = df.loc[mask, "cluster"].replace(merge_map)
 
         # Έλεγχος με το μάτι: μέγεθος και 2 δείγματα ανά ομάδα
         for c in sorted(set(labels)):
