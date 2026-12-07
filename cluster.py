@@ -11,7 +11,7 @@ from sentence_transformers import SentenceTransformer
 from sklearn.cluster import KMeans
 
 MODEL = "intfloat/multilingual-e5-small"
-K = {"13": 10, "8": 10, "11": 8}  # αριθμός ομάδων ανά διαβούλευση
+K = {"13": 10, "8": 10, "11": 8}  # αρχικός αριθμός ομάδων πριν από χειροκίνητες συγχωνεύσεις
 MERGE_CLUSTERS = {
     "8": {
         2: 2,
