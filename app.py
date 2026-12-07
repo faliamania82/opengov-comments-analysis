@@ -29,9 +29,9 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-CHART_STANCES = ["χωρίς ρητή αντίρρηση", "πιθανώς κατά", "ουδέτερο"]
+CHART_STANCES = ["υπέρ", "κατά", "ουδέτερο"]
 STANCE_ORDER = CHART_STANCES + ["?"]
-COLOR = {"χωρίς ρητή αντίρρηση": "green", "πιθανώς κατά": "red", "ουδέτερο": "gray"}
+COLOR = {"υπέρ": "green", "κατά": "red", "ουδέτερο": "gray"}
 
 
 @st.cache_data
@@ -100,7 +100,10 @@ with tab1:
     left, right = st.columns(2)
     with left:
         st.subheader("Γενική στάση (%)")
-        bar(pct(dd["stance"], CHART_STANCES))
+        stance_pct = pct(dd["stance"], CHART_STANCES).rename(
+            index={"υπέρ": "χωρίς ρητή αντίρρηση", "κατά": "πιθανώς κατά"}
+        )
+        bar(stance_pct)
     with right:
         st.subheader("Περιέχει πρόταση (%)")
         bar(pct(dd["has_proposal"], ["ναι", "όχι"]))
@@ -112,7 +115,7 @@ with tab1:
     st.table(prop)
     st.caption("Οι ετικέτες παράγονται αυτόματα από γλωσσικό μοντέλο (Gemini) και δεν είναι "
                "ελεγμένες σχόλιο προς σχόλιο. Η ακρίβειά τους μετρήθηκε σε δείγμα (βλ. αναφορά). "
-               "«Πιθανώς κατά» σημαίνει κυρίως επικριτικό σχόλιο, ακόμη κι αν περιέχει προτάσεις.")
+               "«Κατά» σημαίνει κυρίως επικριτικό σχόλιο, ακόμη κι αν περιέχει προτάσεις.")
 
 with tab2:
     groups = (
